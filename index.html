@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Roxy 💜</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #5f2c82, #ff6fd8);
+      color: white;
+      overflow: hidden;
+      transition: 1s;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 35px;
+      border-radius: 20px;
+      width: 360px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .date {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .day-name {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .image {
+      width: 100%;
+      height: 190px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+
+    .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .message {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff6fd8, #a18cd1);
+      color: white;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .emoji {
+      position: absolute;
+      top: -50px;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    .proposal {
+      display: none;
+      text-align: center;
+      max-width: 500px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .proposal h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .big-msg {
+      font-size: 16px;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    .sad {
+      background: linear-gradient(135deg, #232526, #000000);
+    }
+
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- DAY SCENE -->
+
+  <div class="container" id="dayScene">
+
+    <div class="date" id="date">7 February</div>
+    <div class="day-name" id="dayName">Rose Day 🌹</div>
+
+    <div class="image" id="imageBox">
+      <img id="dayImage" src="">
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <button onclick="openDay()">Open 💜</button>
+    <button onclick="nextDay()">Next Day ➜</button>
+
+  </div>
+
+  <!-- PROPOSAL SCENE -->
+
+  <div class="proposal" id="proposalScene">
+
+    <h1>Roxy… 💍</h1>
+
+    <div class="big-msg">
+      I don’t just wish for today,
+      I wish for every tomorrow with you.
+
+      Not just moments,
+      but a lifetime of memories.
+
+      I want to stand beside you in every chapter of life,
+      through every smile, every storm, every dream.
+
+      Because a life without you
+      would never feel complete.
+
+      <br><br>
+
+      <strong>Will you marry me?</strong> 💜
+    </div>
+
+    <br><br>
+
+    <button onclick="yesChoice()">💜 Yes</button>
+    <button onclick="noChoice()">🥀 No</button>
+
+  </div>
+
+  <audio id="sound" src="sound.mp3"></audio>
+
+  <script>
+    let currentDay = 0;
+
+    const days = [
+      { date: "7 February", name: "Rose Day 🌹", emoji: "🌹", msg: "Like a rose, your presence quietly colors my world." },
+      { date: "8 February", name: "Propose Day 💌", emoji: "💖", msg: "If hearts had a language, mine would only speak your name." },
+      { date: "9 February", name: "Chocolate Day 🍫", emoji: "🍫", msg: "Life feels sweeter with you, more than any chocolate ever could." },
+      { date: "10 February", name: "Teddy Day 🧸", emoji: "🧸", msg: "If comfort had a shape, it would feel like your arms." },
+      { date: "11 February", name: "Promise Day 🤞", emoji: "🤞", msg: "No grand promises. Just one. I will always choose you." },
+      { date: "12 February", name: "Hug Day 🤗", emoji: "🤗", msg: "Some hugs heal, some calm, yours feels like home." },
+      { date: "13 February", name: "Kiss Day 💋", emoji: "💋", msg: "Not just a kiss, but a moment where time forgets to move." },
+      { date: "14 February", name: "Valentine’s Day 💜", emoji: "💜", msg: "Today is love’s day, but you are my every day." }
+    ];
+
+    function openDay() {
+      document.getElementById("imageBox").style.display = "block";
+      document.getElementById("message").style.display = "block";
+
+      document.getElementById("dayImage").src = "day" + (currentDay + 7) + ".jpeg";
+      document.getElementById("message").innerText = days[currentDay].msg;
+
+      startRain(days[currentDay].emoji);
+      playSound();
+    }
+
+    function nextDay() {
+      if (currentDay === days.length - 1) {
+        document.getElementById("dayScene").style.display = "none";
+        document.getElementById("proposalScene").style.display = "block";
+        return;
+      }
+
+      currentDay++;
+      document.getElementById("date").innerText = days[currentDay].date;
+      document.getElementById("dayName").innerText = days[currentDay].name;
+
+      document.getElementById("imageBox").style.display = "none";
+      document.getElementById("message").style.display = "none";
+    }
+
+    function startRain(symbol) {
+      for (let i = 0; i < 20; i++) {
+        let e = document.createElement("div");
+        e.classList.add("emoji");
+        e.innerHTML = symbol;
+        e.style.left = Math.random() * 100 + "%";
+        e.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(e);
+      }
+    }
+
+    function yesChoice() {
+      document.getElementById("proposalScene").innerHTML = "<h1>I knew it 💜</h1>";
+      startFlowers();
+    }
+
+    function noChoice() {
+      document.body.classList.add("sad");
+      document.getElementById("proposalScene").innerHTML = `
+        <div style="font-size:40px;">😢</div>
+        <p>Even forever would have been too short with you...</p>
+      `;
+    }
+
+    function startFlowers() {
+      for (let i = 0; i < 25; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * 100 + "%";
+        flower.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(flower);
+      }
+    }
+
+    function playSound() {
+      let sound = document.getElementById("sound");
+      sound.currentTime = 0;
+      sound.play();
+    }
+  </script>
+
+</body>
+
+</html>
